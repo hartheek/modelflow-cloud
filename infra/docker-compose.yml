@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build:
+      context: ../services/api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: modelflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: modelflow
+      POSTGRES_PASSWORD: modelflow
+      POSTGRES_DB: modelflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
